@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body class="pagina-home">
+<nav class="navbar">
+    <div class="container menu">
+        <a class="marca" th:href="@{/home}">Template</a>
+        <div class="links">
+            <a class="ativo" aria-current="page" th:href="@{/home}">Home</a>
+            <a th:href="@{/usuariolista}">Usuários</a>
+            <a th:href="@{/login}">Sair</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <section class="boas-vindas">
+        <h1>Bem-vindo ao sistema</h1>
+        <div class="alerta sucesso" role="alert" th:if="${usuario}" th:text="${usuario}"></div>
+        <p>Esta é uma página inicial simples feita com Spring Boot e Thymeleaf.</p>
+        <a class="botao botao-grande" th:href="@{/usuariolista}">Acessar usuários</a>
+    </section>
+</main>
+
+</body>
+</html>

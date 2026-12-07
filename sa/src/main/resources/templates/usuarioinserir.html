@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastrar usuário</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="container menu">
+        <a class="marca" th:href="@{/home}">Template</a>
+        <div class="links">
+            <a th:href="@{/home}">Home</a>
+            <a class="ativo" aria-current="page" th:href="@{/usuariolista}">Usuários</a>
+            <a th:href="@{/login}">Sair</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container formulario">
+    <header class="cabecalho">
+        <h1>Cadastrar usuário</h1>
+        <p>Preencha os dados para criar um novo cadastro.</p>
+    </header>
+    <form class="cartao" th:action="@{/usuarioinserir}" th:object="${usuario}" method="post">
+        <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" th:field="*{nome}" placeholder="Digite o nome completo" required>
+            <div class="erro-campo" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+        </div>
+        <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" th:field="*{email}" placeholder="Digite o e-mail" required>
+            <div class="erro-campo" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+        <div class="campo">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" th:field="*{senha}" placeholder="Digite a senha" required>
+            <div class="erro-campo" th:if="${#fields.hasErrors('senha')}" th:errors="*{senha}"></div>
+        </div>
+        <div class="acoes">
+            <a class="botao secundario" th:href="@{/usuariolista}">Cancelar</a>
+            <button class="botao" type="submit">Salvar</button>
+        </div>
+    </form>
+</main>
+
+</body>
+</html>

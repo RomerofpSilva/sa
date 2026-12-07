@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lista de usuários</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container menu">
+        <a class="marca" th:href="@{/home}">Template</a>
+        <div class="links">
+            <a th:href="@{/home}">Home</a>
+            <a class="ativo" aria-current="page" th:href="@{/usuariolista}">Usuários</a>
+            <a th:href="@{/login}">Sair</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container">
+    <header class="cabecalho cabecalho-lista">
+        <div>
+            <h1>Usuários</h1>
+            <p>Lista de usuários cadastrados no sistema.</p>
+        </div>
+        <a class="botao" th:href="@{/usuarioinserir}">Novo usuário</a>
+    </header>
+
+    <div class="alerta sucesso" role="alert" th:if="${mensagem}" th:text="${mensagem}"></div>
+
+    <div class="cartao tabela">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">ID</th>
+                    <th scope="col">Nome</th>
+                    <th scope="col">E-mail</th>
+                    <th scope="col" class="direita">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="usuario : ${usuarios}">
+                    <td th:text="${usuario.id}"></td>
+                    <td th:text="${usuario.nome}"></td>
+                    <td th:text="${usuario.email}"></td>
+                    <td class="direita">
+                        <a class="botao pequeno contorno" th:href="@{/usuarioatualizar/{id}(id=${usuario.id})}">Editar</a>
+                        <button type="button" class="botao pequeno perigo excluir" th:data-id="${usuario.id}">Excluir</button>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(usuarios)}">
+                    <td colspan="4" class="vazio">Nenhum usuário cadastrado.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<script th:src="@{/js/excluir_usuario.js}" defer></script>
+</body>
+</html>
